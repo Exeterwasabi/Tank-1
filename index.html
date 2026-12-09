@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>世界戰車檔案館 — 各國主力戰車技術圖鑑</title>
+    <meta
+      name="description"
+      content="收錄世界各國現役主力戰車的圖鑑、技術規格對比與裝甲演進檔案，採用純 HTML、CSS 與 JavaScript 建置，支援 GitHub Pages 分支直接部署。"
+    />
+    <meta property="og:title" content="世界戰車檔案館 — 各國主力戰車技術圖鑑" />
+    <meta
+      property="og:description"
+      content="收錄世界各國現役主力戰車的圖鑑、技術規格對比與裝甲演進檔案，提供多維度性能比較與線圖剖面檢視。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+    <!-- 頂部導覽列：嚴格三區段結構（品牌字標、單行導覽連結、單一主要操作） -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark">世界戰車檔案館</a>
+
+        <nav class="main-nav" aria-label="主要導覽">
+          <a href="#catalog" class="nav-link">各國圖鑑</a>
+          <a href="#compare" class="nav-link">規格對比</a>
+          <a href="#doctrine" class="nav-link">裝甲技術</a>
+          <a href="#deploy" class="nav-link">部署指南</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="#compare" class="btn btn-primary" id="header-compare-btn">
+            對比車庫 (<span id="compare-count-badge">3</span>)
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 主視覺策展區（Exhibition Hero） -->
+      <section id="top" class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow-text">全球裝甲年鑑 · 現役第三代半與第四代主力戰車</p>
+              <h1 class="hero-title">鋼鐵與火控的現代演進：世界主力戰車全覽</h1>
+              <p class="hero-deck">
+                從北美荒漠、中歐森林到東亞山地與中東礫漠，系統彙整全球十個代表國家或地區的現役主力戰車。深入檢視複合裝甲構型、滑膛火砲性能與動力系統數據，並即時進行多車並列規格對比。
+              </p>
+              <div class="hero-actions">
+                <a href="#catalog" class="btn btn-primary">瀏覽各國戰車檔案</a>
+                <a href="#compare" class="btn btn-secondary">進入雙車規格對比</a>
+              </div>
+            </div>
+
+            <figure class="hero-figure">
+              <div class="image-frame aspect-16-9" id="hero-image-frame">
+                <img
+                  src="./src/assets/images/tank_m1a2_abrams_1796787070925.jpg"
+                  alt="美國 M1A2 SEPv3 艾布蘭主力戰車於乾燥試驗場停放"
+                  referrerpolicy="no-referrer"
+                  class="tank-photo"
+                />
+              </div>
+              <figcaption class="figure-caption">
+                圖版 01 — 美國陸軍 M1A2 SEPv3 艾布蘭主力戰車，搭載 120 毫米 M256 滑膛砲與升級型複合裝甲模組。
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- 全寬四欄關鍵數據摘要列 -->
+          <dl class="kpi-strip" aria-label="典藏數據摘要">
+            <div class="kpi-item">
+              <dt class="kpi-label">收錄現役國家</dt>
+              <dd class="kpi-value tabular-nums">10 國</dd>
+              <dd class="kpi-note">橫跨北美、歐洲、東亞與中東</dd>
+            </div>
+            <div class="kpi-item">
+              <dt class="kpi-label">主流主砲口徑</dt>
+              <dd class="kpi-value tabular-nums">120–125 mm</dd>
+              <dd class="kpi-note">高膛壓滑膛砲與尾翼穩定穿甲彈</dd>
+            </div>
+            <div class="kpi-item">
+              <dt class="kpi-label">戰鬥全重光譜</dt>
+              <dd class="kpi-value tabular-nums">44–68.5 t</dd>
+              <dd class="kpi-note">涵蓋輕量化機動與重裝防護構型</dd>
+            </div>
+            <div class="kpi-item">
+              <dt class="kpi-label">峰值動力輸出</dt>
+              <dd class="kpi-value tabular-nums">1,500 hp</dd>
+              <dd class="kpi-note">高功率渦輪增壓柴油與燃氣渦輪機</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 各國主力戰車圖鑑與篩選工作區 -->
+      <section id="catalog" class="section-block section-border">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow-text">01 · 檔案典藏目錄</p>
+              <h2 class="section-title">各國現役主力戰車圖鑑</h2>
+            </div>
+            <p class="section-subtitle">
+              點擊任一戰車卡片可開啟完整技術檔案與線圖剖面，亦可選取最多 3 輛戰車加入下方規格對比矩陣。
+            </p>
+          </div>
+
+          <!-- 互動控制工具列：區域分類分頁、關鍵字搜尋、排序方式 -->
+          <div class="toolbar" role="region" aria-label="戰車目錄篩選與排序控制">
+            <div class="filter-tabs" role="tablist" aria-label="依地理區域篩選">
+              <button type="button" class="filter-tab is-active" data-region="all" role="tab" aria-selected="true">
+                全部車型 (10)
+              </button>
+              <button type="button" class="filter-tab" data-region="nato" role="tab" aria-selected="false">
+                歐美北約
+              </button>
+              <button type="button" class="filter-tab" data-region="asia" role="tab" aria-selected="false">
+                東亞印太
+              </button>
+              <button type="button" class="filter-tab" data-region="other" role="tab" aria-selected="false">
+                中東與其他
+              </button>
+            </div>
+
+            <div class="toolbar-controls">
+              <label class="search-field">
+                <span class="sr-only">搜尋戰車名稱、國家或主砲</span>
+                <input
+                  type="search"
+                  id="tank-search-input"
+                  placeholder="搜尋車型、國家或主砲..."
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="sort-field">
+                <span class="sort-label">排序</span>
+                <select id="tank-sort-select" aria-label="排序戰車列表">
+                  <option value="default">預設編目</option>
+                  <option value="weight-desc">戰鬥全重（由重到輕）</option>
+                  <option value="speed-desc">公路極速（由快到慢）</option>
+                  <option value="pwr-desc">推重比（由高到低）</option>
+                  <option value="year-desc">服役年份（由新到舊）</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- 動態渲染戰車卡片格線 -->
+          <div id="tank-grid" class="tank-grid" aria-live="polite"></div>
+
+          <!-- 空狀態提示（僅在搜尋無結果時顯示） -->
+          <div id="empty-state" class="empty-state" hidden>
+            <p class="empty-title">找不到符合條件的主力戰車檔案</p>
+            <p class="empty-desc">請嘗試調整搜尋關鍵字或切換回全部區域檢視。</p>
+            <button type="button" class="btn btn-secondary" id="reset-filters-btn">重設所有篩選條件</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 多車規格對比工作區 -->
+      <section id="compare" class="section-block section-border surface-alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow-text">02 · 跨國性能對比</p>
+              <h2 class="section-title">主力戰車技術指標並排比較</h2>
+            </div>
+            <div class="compare-header-actions">
+              <button type="button" class="btn btn-secondary" id="reset-compare-btn">恢復預設三車對比</button>
+            </div>
+          </div>
+
+          <!-- 快速選擇槽位 -->
+          <div class="compare-selector-bar" id="compare-selector-bar"></div>
+
+          <!-- 比較矩陣與視覺比例長條圖 -->
+          <div id="compare-matrix-container" class="compare-matrix-container"></div>
+        </div>
+      </section>
+
+      <!-- 裝甲技術演進長篇策展文章（70/30 非對稱閱讀版面） -->
+      <section id="doctrine" class="section-block section-border">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow-text">03 · 工程專論與戰術構型</p>
+              <h2 class="section-title">現代主力戰車的四大技術支柱</h2>
+            </div>
+          </div>
+
+          <div class="editorial-layout">
+            <article class="editorial-prose">
+              <p class="lead-paragraph">
+                二十一世紀的主力戰車早已超越單純的「厚裝甲與大口徑火砲」思維，演變為結合複合材料科學、主動硬殺防禦、數位戰場指管與高功率動力總成的精密陸戰平台。各國因作戰環境與工業基礎迥異，在防護重量與機動部署之間做出了截然不同的工程取捨。
+              </p>
+
+              <div class="doctrine-chapter">
+                <h3>01. 複合裝甲與主動防禦系統</h3>
+                <p>
+                  自英國喬巴姆（Chobham）複合裝甲問世以來，陶瓷、高硬度鋼與非金屬彈性層的多明治夾層結構已成為抵禦穿甲彈與成形裝藥的主軸。近年面對反戰車飛彈與滯空彈藥威脅，以色列戰車率先大規模列裝「戰利品」（Trophy）硬殺主動防禦系統，美國 M1A2 SEPv3、德國 Leopard 2A7A1 與英國 Challenger 3 亦陸續整合雷達攔截構型，將防禦邊界從車體表面向外推進至數十公尺空域。
+                </p>
+              </div>
+
+              <blockquote class="editorial-quote">
+                「戰車設計的本質從來不是追求絕對無敵的單一數值，而是在有限的橋樑載重與運輸極限內，尋求火力、防護與機動性的動態平衡。」
+              </blockquote>
+
+              <div class="doctrine-chapter">
+                <h3>02. 高膛壓滑膛砲與自動裝彈機分野</h3>
+                <p>
+                  西方北約體系以德國萊茵金屬 120 毫米 L/44 與 L/55 滑膛砲為基準，近期如英國 Challenger 3 更放棄沿用數十年的線膛砲而換裝 L55A1 滑膛砲以統一後勤彈藥。在裝填機制上，法、韓、日與中俄車系採用尾艙式或轉盤式自動裝彈機，將乘員縮編至 3 人並保持穩定射速；美、德、英、以則仍保留第 4 名裝填手，藉以維持車內觀察與野戰維修冗餘人力。
+                </p>
+              </div>
+
+              <div class="doctrine-chapter">
+                <h3>03. 地理地形驅動的重量哲學</h3>
+                <p>
+                  日本 10 式戰車受限於本州公路橋樑承重與島嶼鐵路運輸，將標準戰鬥全重壓低至 44 噸並採用模組化卸載設計；韓國 K2 黑豹戰車配備半主動液氣壓懸吊，可於山岳地形調整車身俯仰角以擴大火砲射界；反觀歐陸與中東重型車系如 Leopard 2A7V 與 M1A2 SEPv3 則突破 66 噸，優先確保高強度正面對抗下的生存極限。
+                </p>
+              </div>
+            </article>
+
+            <aside class="editorial-margin" aria-label="技術註解與圖說補充">
+              <div class="margin-note">
+                <p class="margin-label">註 01 · 口徑倍徑比</p>
+                <p class="margin-text">
+                  例如 120 mm L/55 代表砲管長度為口徑的 55 倍（約 6.6 公尺）。較長的砲管能延長推進藥燃氣做功時間，顯著提升 APFSDS 穿甲彈初速。
+                </p>
+              </div>
+              <div class="margin-note">
+                <p class="margin-label">註 02 · 推重比指標</p>
+                <p class="margin-text">
+                  馬力重量比（hp/t）決定戰車在泥濘、坡地與城市瓦礫間的瞬間加速與越障能力。現代主力戰車普遍以 22–27 hp/t 為理想區間。
+                </p>
+              </div>
+              <div class="margin-note">
+                <p class="margin-label">註 03 · 數位火控（FCS）</p>
+                <p class="margin-text">
+                  現代「獵殲」（Hunter-Killer）系統允許車長透過獨立熱像儀鎖定下一個目標，同時砲手正對當前目標實施行進間精準射擊。
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- GitHub Pages 分支部署實作說明 -->
+      <section id="deploy" class="section-block section-border surface-alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow-text">04 · 靜態網站部署架構</p>
+              <h2 class="section-title">GitHub Pages（Deploy from a branch）部署說明</h2>
+            </div>
+            <p class="section-subtitle">
+              本專案完整使用原生 HTML、CSS 與 ES6 JavaScript 編寫，並全數採用相對路徑與靜態資源，無需任何編譯流程即可直接於 GitHub 分支託管上線。
+            </p>
+          </div>
+
+          <ol class="deploy-steps">
+            <li class="deploy-step">
+              <span class="step-index tabular-nums">01</span>
+              <h3 class="step-title">上傳靜態檔案至儲存庫</h3>
+              <p class="step-desc">
+                將 <code>index.html</code>、<code>.nojekyll</code>、<code>css/</code>、<code>js/</code> 與 <code>src/assets/</code> 資料夾完整推送至 GitHub 儲存庫的 <code>main</code> 分支根目錄。
+              </p>
+            </li>
+            <li class="deploy-step">
+              <span class="step-index tabular-nums">02</span>
+              <h3 class="step-title">切換部署來源為分支</h3>
+              <p class="step-desc">
+                進入儲存庫的 <strong>Settings → Pages</strong>，在 <strong>Build and deployment → Source</strong> 下拉選單中選擇 <strong>Deploy from a branch</strong>。
+              </p>
+            </li>
+            <li class="deploy-step">
+              <span class="step-index tabular-nums">03</span>
+              <h3 class="step-title">指定分支與根目錄發布</h3>
+              <p class="step-desc">
+                於 Branch 欄位選擇 <strong>main</strong>（或您的目標分支）並將資料夾設為 <strong>/ (root)</strong>，點擊 <strong>Save</strong> 後等待約一分鐘即可透過 GitHub Pages 網址瀏覽。
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand">世界戰車檔案館 · 純靜態 HTML / CSS / JavaScript 典藏專案</p>
+        <nav class="footer-links" aria-label="頁尾導覽">
+          <a href="#top">返回頂部</a>
+          <a href="#catalog">各國圖鑑</a>
+          <a href="#compare">規格對比</a>
+          <a href="#deploy">部署指南</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- 戰車詳細檔案彈窗（原生 <dialog> 元素，支援鍵盤 Esc 與無障礙焦點管理） -->
+    <dialog id="tank-detail-dialog" class="tank-dialog" aria-labelledby="dialog-tank-title">
+      <div class="dialog-shell">
+        <div class="dialog-topbar">
+          <p class="dialog-accession" id="dialog-accession">檔案編號</p>
+          <button type="button" class="dialog-close-btn" id="dialog-close-btn" aria-label="關閉詳細檔案">
+            關閉 ✕
+          </button>
+        </div>
+        <div id="dialog-body" class="dialog-body"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

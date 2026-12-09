@@ -1,0 +1,6 @@
+{
+  "name": "世界戰車檔案館",
+  "description": "收錄世界各國現役主力戰車的圖鑑、技術規格對比與裝甲演進檔案，採用純 HTML、CSS 與 JavaScript 建置，支援 GitHub Pages 分支直接部署。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
